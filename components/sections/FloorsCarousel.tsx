@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { site } from "@/content/site";
 import BuildingStage from "../three/BuildingStage";
 import { createSceneState } from "../three/sceneState";
 import { FloorCopy } from "./FloorCopy";
 
-const FLOOR_POSTERS = site.floors.map((_, i) => `/poster/floor-${i}.webp`);
+const FLOOR_POSTERS = site.floors.map((_, i) => asset(`/poster/floor-${i}.webp`));
 
 /** Mobile: the exploded building as a stepped carousel. Tabs + swipe + prev/next. */
 export function FloorsCarousel() {

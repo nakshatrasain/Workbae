@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { headline, proofLine, site } from "@/content/site";
 import { goToEnquiry, scrollToId } from "@/lib/store";
@@ -12,11 +13,11 @@ import { FloorCopy } from "./FloorCopy";
 import type { Tier } from "@/lib/device";
 
 const POSTER = {
-  desktop: "/poster/hero-desktop.webp",
-  mobile: "/poster/hero-mobile.webp",
+  desktop: asset("/poster/hero-desktop.webp"),
+  mobile: asset("/poster/hero-mobile.webp"),
   alt: site.hero.posterAlt,
 };
-const FLOOR_POSTERS = site.floors.map((_, i) => `/poster/floor-${i}.webp`);
+const FLOOR_POSTERS = site.floors.map((_, i) => asset(`/poster/floor-${i}.webp`));
 const SHIFT = 0.2; // building sits right of centre on desktop, text owns the left
 
 export function HeroFloors() {

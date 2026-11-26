@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { STATIC_PREVIEW } from "@/lib/asset";
 import { useForm, type FieldErrors, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -99,6 +100,10 @@ function EnquiryForm() {
   };
 
   const onSubmit = async (data: LeadForm) => {
+    if (STATIC_PREVIEW) {
+      setStatus("error"); // no server on the static preview: nothing is sent
+      return;
+    }
     setStatus("submitting");
     try {
       const res = await fetch("/api/lead", {
@@ -213,7 +218,12 @@ function EnquiryForm() {
 
               {status === "error" && (
                 <p role="alert" className="rounded-md bg-surface-2 p-2 text-sm text-ink">
-                  <span className="font-semibold text-error">That didn&apos;t go through.</span> Your details are still here — try again, or{" "}
+                  {STATIC_PREVIEW ? (
+                    <span className="font-semibold text-error">This is a design preview, so enquiries aren&apos;t sent from here.</span>
+                  ) : (
+                    <span className="font-semibold text-error">That didn&apos;t go through.</span>
+                  )}{" "}
+                  {STATIC_PREVIEW ? "Please" : "Your details are still here — try again, or"}{" "}
                   <a className="underline underline-offset-4" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
                     message us on WhatsApp
                   </a>
