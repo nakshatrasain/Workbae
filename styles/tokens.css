@@ -1,0 +1,116 @@
+/*
+ * Workbae design tokens — the single source of truth.
+ * Tailwind reads these via tailwind.config.ts; components never use raw hex.
+ * Light source: TOP-LEFT. Every shadow offsets +x/+y.
+ */
+:root {
+  /* ---------- colour ---------- */
+  --c-bg: #f5f1ea; /* warm bone */
+  --c-surface-1: #ffffff;
+  --c-surface-2: #ece6dc; /* sand */
+  --c-text: #161412; /* charcoal */
+  --c-text-2: #4a4540;
+  --c-muted: #8a837a; /* ≥18px or decorative only */
+  --c-line: rgba(22, 20, 18, 0.12);
+  --c-accent: #b5532e; /* terracotta */
+  --c-accent-hover: #9c4524;
+  --c-accent-soft: rgba(181, 83, 46, 0.1);
+  --c-on-accent: #ffffff;
+  --c-success: #2f6b4f;
+  --c-error: #a8321f;
+  --c-focus: var(--c-accent);
+
+  /* ---------- type ---------- */
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-text: var(--font-inter-tight), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* 1.25 modular scale from 16px */
+  --fs-xs: 0.8rem; /* 12.8 */
+  --fs-sm: 0.875rem; /* 14 (UI only) */
+  --fs-base: 1rem; /* 16 */
+  --fs-md: 1.25rem; /* 20 */
+  --fs-lg: 1.5625rem; /* 25 */
+  --fs-xl: 1.953rem; /* 31.25 */
+  --fs-2xl: 2.441rem; /* 39 */
+  --fs-3xl: 3.052rem; /* 48.8 */
+  --fs-4xl: 3.815rem; /* 61 */
+  --fs-display: clamp(2.441rem, 1.6rem + 4.2vw, 6rem); /* 39 → 96 */
+  --fs-display-2: clamp(1.953rem, 1.4rem + 2.6vw, 3.815rem); /* 31 → 61 */
+  --lh-display: 1.06;
+  --lh-heading: 1.15;
+  --lh-body: 1.5;
+  --measure: 66ch;
+
+  /* ---------- space (8pt) ---------- */
+  --s-0: 0;
+  --s-0_5: 4px;
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+  --s-6: 48px;
+  --s-8: 64px;
+  --s-10: 80px;
+  --s-12: 96px;
+  --s-16: 128px;
+  --s-20: 160px;
+
+  /* ---------- radius (concentric: outer = inner + padding) ---------- */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 28px;
+  --r-full: 9999px;
+
+  /* ---------- elevation (light top-left → shadows fall down-right) ---------- */
+  --e-1: 1px 2px 4px rgba(40, 28, 18, 0.06), 2px 4px 12px rgba(40, 28, 18, 0.05);
+  --e-2: 4px 8px 24px rgba(40, 28, 18, 0.1), 2px 4px 8px rgba(40, 28, 18, 0.05);
+  --e-3: 12px 24px 64px rgba(40, 28, 18, 0.18), 4px 8px 16px rgba(40, 28, 18, 0.08);
+
+  /* ---------- motion ---------- */
+  --d-fast: 150ms;
+  --d-base: 300ms;
+  --d-slow: 600ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---------- grid ---------- */
+  --container: 1280px;
+  --gutter: 24px;
+  --pad-x: 20px;
+
+  /* ---------- signature angle ---------- */
+  --angle: 30deg;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --pad-x: 40px;
+  }
+}
+
+/* Dark section variant — same token names, re-pointed. */
+.theme-dark {
+  --c-bg: #161412;
+  --c-surface-1: #201d1a;
+  --c-surface-2: #2a2622;
+  --c-text: #f5f1ea;
+  --c-text-2: #c9c0b4;
+  --c-muted: #9a9086;
+  --c-line: rgba(245, 241, 234, 0.14);
+  --c-accent-soft: rgba(224, 138, 99, 0.14);
+  --c-accent-text: #e08a63; /* terracotta lifted for small text on charcoal (6.3:1) */
+  --c-success: #8fc9a8;
+  --c-error: #f09a85;
+  --c-focus: #e08a63;
+  --e-1: 1px 2px 4px rgba(0, 0, 0, 0.3);
+  --e-2: 4px 8px 24px rgba(0, 0, 0, 0.35);
+  --e-3: 12px 24px 64px rgba(0, 0, 0, 0.5);
+  /* key light from the top-left, warm, falling into a soft floor vignette */
+  --hero-light: radial-gradient(70% 60% at 12% 0%, rgba(255, 214, 170, 0.11), transparent 70%),
+    radial-gradient(60% 50% at 70% 100%, rgba(181, 83, 46, 0.07), transparent 70%), #161412;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+}
+
+:root {
+  --c-accent-text: var(--c-accent);
+}
