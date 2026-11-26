@@ -112,5 +112,6 @@
 }
 
 :root {
-  --c-accent-text: var(--c-accent);
+  /* small terracotta text on light surfaces uses the deeper tone: 5.6:1 on bone, 5.1:1 on sand */
+  --c-accent-text: #9c4524;
 }

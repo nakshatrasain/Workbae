@@ -32,4 +32,21 @@ for (const s of shots) {
   console.log("✓", s.name);
   await page.close();
 }
+// Open Graph card (WhatsApp / Instagram / email link previews)
+{
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  await page.goto(`${BASE}/dev/og`, { waitUntil: "networkidle" });
+  await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+  await page.waitForTimeout(800);
+  const png = await page.screenshot({ clip: { x: 0, y: 0, width: 1200, height: 630 } });
+  await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toFile(new URL("../public/og.jpg", import.meta.url).pathname);
+  console.log("✓ og.jpg");
+  await page.close();
+}
+// Apple touch icon from the SVG favicon
+await sharp(new URL("../public/icon.svg", import.meta.url).pathname, { density: 400 })
+  .resize(180, 180)
+  .png()
+  .toFile(new URL("../public/apple-icon.png", import.meta.url).pathname);
+console.log("✓ apple-icon.png");
 await browser.close();

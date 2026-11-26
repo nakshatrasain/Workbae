@@ -101,6 +101,7 @@ export function HeroFloors() {
         {tier !== "none" && (
           <p
             aria-hidden
+            data-hero-copy
             className={`pointer-events-none absolute bottom-3 right-pad-x flex items-center gap-1 text-xs text-ink-muted transition-opacity duration-slow lg:bottom-4 ${
               hinted ? "opacity-0" : "opacity-100"
             }`}
@@ -117,9 +118,9 @@ export function HeroFloors() {
       <div className="relative z-over order-1 lg:-mt-[100svh]">
         <div className="container-x grid-12 pb-4 pt-10 lg:h-[100svh] lg:content-center lg:pb-0 lg:pt-10">
           <div data-hero-copy className="col-span-4 md:col-span-9 lg:col-span-6">
-            <p className="eyebrow mb-3 flex items-center gap-2">
-              <span aria-hidden className="rule-30 !w-3 opacity-70" />
-              Coworking · Malviya Nagar, Jaipur
+            <p className="eyebrow mb-3 flex items-center gap-2 whitespace-nowrap">
+              <span aria-hidden className="rule-30 !w-3 shrink-0 opacity-70" />
+              <span className="truncate">Coworking · Malviya Nagar, Jaipur</span>
             </p>
             <h1 className="text-display text-ink">{headline}</h1>
             <p className="mt-3 max-w-[34ch] text-md text-ink-2 lg:mt-4">{site.hero.subhead}</p>

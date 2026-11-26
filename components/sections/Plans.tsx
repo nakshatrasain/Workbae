@@ -45,8 +45,8 @@ export function Plans() {
 
           {/* Private Cabin — wide, photo beside copy */}
           <TiltCard className="col-span-4 md:col-span-6 lg:col-span-7">
-            <article data-reveal className="flex h-full flex-col overflow-hidden rounded-lg bg-surface-2 sm:flex-row">
-              <Photo photo={cabin.photo!} sizes="(min-width:1024px) 300px, 40vw" rounded="rounded-none" className="sm:w-2/5 sm:shrink-0" />
+            <article data-reveal className="flex h-full flex-col overflow-hidden rounded-lg bg-surface-2 lg:flex-row">
+              <Photo photo={cabin.photo!} sizes="(min-width:1024px) 300px, 40vw" rounded="rounded-none" className="!aspect-video lg:!aspect-[4/5] lg:w-2/5 lg:shrink-0" />
               <div className="flex flex-1 flex-col p-3 md:p-4">
                 <PlanHead name={cabin.name} unit={cabin.unit} price={cabin.price} />
                 <p className="mt-2 text-base text-ink-2">{cabin.blurb}</p>

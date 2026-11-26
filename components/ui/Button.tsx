@@ -31,11 +31,11 @@ export const Arrow = () => (
 
 type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: Size; arrow?: boolean; children: ReactNode };
 export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button(
-  { variant = "primary", size = "md", arrow, className = "", children, ...rest },
+  { variant = "primary", size = "md", arrow, className = "", children, type = "button", ...rest },
   ref,
 ) {
   return (
-    <button ref={ref} className={buttonClass(variant, size, className)} {...rest}>
+    <button ref={ref} type={type} className={buttonClass(variant, size, className)} {...rest}>
       {children}
       {arrow && <Arrow />}
     </button>

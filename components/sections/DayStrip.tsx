@@ -12,11 +12,11 @@ import { Photo } from "../ui/Photo";
 const STOPS: [number, [number, number, number]][] = [
   [0, [228, 230, 225]],
   [0.35, [241, 231, 216]],
-  [0.6, [233, 205, 168]],
-  [0.74, [92, 60, 40]],
+  [0.62, [233, 205, 168]],
+  [0.69, [92, 60, 40]],
   [1, [34, 24, 16]],
 ];
-const DARK_AT = 0.68;
+const DARK_AT = 0.655;
 
 function colorAt(p: number) {
   for (let i = 1; i < STOPS.length; i++) {
@@ -37,42 +37,55 @@ export function DayStrip() {
   const [dark, setDark] = useState(false);
   const [pinned, setPinned] = useState(false);
 
+  const [travel, setTravel] = useState(0); // vertical scroll distance while the strip is held
+
   useEffect(() => {
     const el = root.current;
     const tr = track.current;
     if (!el || !tr) return;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // CSS-sticky "pin" (no position:fixed swap → no layout shift). JS only moves the track.
+      const measure = () => {
+        const dx = Math.max(0, tr.scrollWidth - window.innerWidth);
+        setTravel(Math.max(dx, window.innerHeight * 1.5));
+        return dx;
+      };
+      let dx = measure();
       setPinned(true);
-      const distance = () => Math.max(0, tr.scrollWidth - window.innerWidth);
-      const tween = gsap.to(tr, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: () => `+=${Math.max(distance(), window.innerHeight * 1.5)}`,
-          pin: true,
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const p = self.progress;
-            el.style.backgroundColor = colorAt(p);
-            if (sun.current) sun.current.style.left = `${p * 100}%`;
-            setDark(p > DARK_AT);
-          },
+      const st = ScrollTrigger.create({
+        trigger: el,
+        start: "top top",
+        end: "bottom bottom",
+        onRefresh: () => {
+          dx = measure();
+        },
+        onUpdate: (self) => {
+          const p = self.progress;
+          tr.style.transform = `translate3d(${-p * dx}px,0,0)`;
+          el.style.backgroundColor = colorAt(p);
+          if (sun.current) sun.current.style.left = `${p * 100}%`;
+          setDark(p > DARK_AT);
         },
       });
       el.style.backgroundColor = colorAt(0);
+      const onResize = () => ScrollTrigger.refresh();
+      window.addEventListener("resize", onResize);
       return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
+        st.kill();
+        window.removeEventListener("resize", onResize);
         setPinned(false);
+        setTravel(0);
+        tr.style.transform = "";
         el.style.backgroundColor = "";
       };
     });
     return () => mm.revert();
   }, []);
+
+  useEffect(() => {
+    if (travel) ScrollTrigger.refresh();
+  }, [travel]);
 
   useEffect(() => {
     // fonts/images can change widths after load
@@ -84,9 +97,10 @@ export function DayStrip() {
     <section
       ref={root}
       aria-labelledby="day-title"
-      className={`relative overflow-hidden transition-colors duration-base ${dark ? "theme-dark" : ""} ${pinned ? "" : "bg-surface-2"}`}
+      className={`relative transition-colors duration-base ${dark ? "theme-dark" : ""} ${pinned ? "" : "bg-surface-2"}`}
+      style={pinned ? { height: `calc(100svh + ${Math.round(travel)}px)` } : undefined}
     >
-      <div className={`flex flex-col justify-center pb-6 pt-12 md:pt-12 ${pinned ? "h-[100svh]" : ""}`}>
+      <div className={`flex flex-col justify-center overflow-x-clip pb-6 pt-12 ${pinned ? "sticky top-0 h-[100svh] !justify-start lg:pt-16" : ""}`}>
         <div className="container-x">
           <p className="eyebrow flex items-center gap-2">
             <span aria-hidden className="rule-30 !w-3 opacity-70" />A day at Workbae
@@ -110,7 +124,7 @@ export function DayStrip() {
           style={{ paddingInlineStart: "max(var(--pad-x), calc((100vw - var(--container)) / 2))" }}
         >
           {site.day.map((m, i) => (
-            <li key={m.time} className="w-[min(64vw,30svh)] max-w-[320px] shrink-0 snap-start sm:w-[min(44vw,30svh)] lg:w-[min(24vw,36svh)]">
+            <li key={m.time} className="w-[min(64vw,28svh)] max-w-[320px] shrink-0 snap-start sm:w-[min(44vw,28svh)] lg:w-[min(22vw,30svh)]">
               <Photo photo={m.photo} tone={i / (site.day.length - 1)} sizes="(min-width:1024px) 26vw, 64vw" className="w-full" />
               <p className="mt-2 font-display text-lg text-ink">{m.time}</p>
               <h3 className="mt-0.5 font-sans text-base font-semibold text-ink">{m.title}</h3>
