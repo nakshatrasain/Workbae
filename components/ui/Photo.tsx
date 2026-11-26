@@ -64,7 +64,8 @@ function Placeholder({ label, alt, tone }: { label: string; alt: string; tone: n
       }}
     >
       <div className="absolute inset-0 opacity-60" style={{ backdropFilter: "blur(24px)" }} />
-      <span className="absolute bottom-2 left-2 right-2 flex items-center gap-1 text-xs font-medium text-[rgba(22,20,18,0.72)]">
+      <span className="absolute bottom-2 left-2 right-2 flex items-center gap-1 text-xs font-medium"
+        style={{ color: tone > 0.55 ? "rgba(245,241,234,0.85)" : "rgba(22,20,18,0.72)" }}>
         <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden className="shrink-0">
           <rect x="1.5" y="3.5" width="13" height="10" rx="2" fill="none" stroke="currentColor" />
           <circle cx="8" cy="8.5" r="2.5" fill="none" stroke="currentColor" />

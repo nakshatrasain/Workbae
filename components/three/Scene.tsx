@@ -34,8 +34,8 @@ function CameraRig({ state, framing }: { state: SceneState; framing: "hero" | "f
     // fit building to frame for any aspect ratio, respecting the right-shift
     const aspect = size.width / Math.max(1, size.height);
     const shift = state.shiftX;
-    const needW = THREE.MathUtils.lerp(framing === "hero" ? 13.2 : 10.6, 10.4, e);
-    const frameH = THREE.MathUtils.lerp(framing === "hero" ? 10 : 8.2, 8.0, e);
+    const needW = THREE.MathUtils.lerp(framing === "hero" ? 13.2 : 11.2, 11.6, e);
+    const frameH = THREE.MathUtils.lerp(framing === "hero" ? 10 : 8.8, 9.2, e);
     const visH = Math.max(frameH, needW / (1 - 2 * shift) / aspect);
     const dist = visH / (2 * TAN);
 

@@ -158,7 +158,7 @@ export const site = {
       photo: photo({
         alt: "A row of dedicated desks by the window on the third floor in soft morning light.",
         label: "3rd floor open desks, morning light",
-        ratio: "4/5",
+        ratio: "16/9",
         position: "40% 50%",
       }),
     },
@@ -263,7 +263,7 @@ export const site = {
     // TODO confirm copy
     eyebrow: "Community",
     title: "Where Jaipur's builders meet.",
-    body: "Workbae hosts workshops and builder meetups — hands-on AI and Claude sessions, founder evenings and small, useful talks. Members get first seats.",
+    body: "Workbae hosts workshops and builder meetups — hands-on AI and Claude sessions, founder evenings and small, useful talks.",
     events: [
       // TODO confirm: replace with real past / upcoming events
       { kind: "Workshop", title: "Building with AI and Claude", note: "Hands-on, bring a laptop" },
@@ -284,6 +284,7 @@ export const site = {
   testimonials: [] as { quote: string; name: string; role: string; company?: string; photo?: string }[], // TODO
 
   /* ---------- Location ---------- */
+  // distance "TODO" (or empty) is hidden on the page until you fill it in
   landmarks: [
     // TODO: confirm distances
     { name: "Durgapura Bus Stand", distance: "Right nearby" },
@@ -310,7 +311,7 @@ export const site = {
       a: "Yes. We have 4-seater private cabins on the third floor, and the full second floor is opening up for larger teams.",
     },
     { q: "Can I book a meeting room?", a: "Yes, meeting rooms can be booked by members and visitors. Ask us for hourly rates." },
-    { q: "What's the minimum term?", a: "TODO: confirm minimum term." }, // TODO
+    { q: "What's the minimum term?", a: "TODO: confirm minimum term." }, // TODO — hidden on the page while the answer starts with "TODO"
   ],
 
   footer: { madeIn: "Made in Jaipur" },

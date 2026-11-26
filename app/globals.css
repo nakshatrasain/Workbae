@@ -132,3 +132,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Stroke-draw for the amenity icon set (pathLength=1 on every shape). */
+.icon-draw * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.js-draw .icon-draw * {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--d-slow) var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+.js-draw.is-drawn .icon-draw * {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-draw .icon-draw * {
+    stroke-dashoffset: 0;
+  }
+}

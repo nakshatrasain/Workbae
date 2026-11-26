@@ -32,6 +32,7 @@ export function Nav() {
       className={`fixed inset-x-0 top-0 z-nav transition-[background-color,box-shadow,color] duration-base ease ${
         solid ? "bg-bg text-ink shadow-1" : "theme-dark !bg-transparent text-ink"
       }`}
+      style={solid ? undefined : { backgroundImage: "linear-gradient(var(--c-bg) 0%, rgba(22,20,18,0.6) 55%, rgba(22,20,18,0) 100%)" }}
     >
       <nav aria-label="Main" className="container-x flex h-8 items-center justify-between gap-3 md:h-10">
         <a href="#top" onClick={(e) => (e.preventDefault(), scrollToId("top"))} aria-label="Workbae, back to top">

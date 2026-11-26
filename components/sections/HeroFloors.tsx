@@ -140,7 +140,6 @@ export function HeroFloors() {
       <div id="spaces" className="relative z-over order-3">
         {/* desktop: one panel per viewport while the building is pinned & exploded */}
         <div className="hidden lg:block">
-          <FloorRail active={active} />
           {site.floors.map((f, i) => (
             <div key={f.level} className="container-x grid-12 h-[100svh] content-center" aria-current={active === i}>
               <article data-floor-panel className="col-span-5 xl:col-span-4">
@@ -158,25 +157,3 @@ export function HeroFloors() {
     </section>
   );
 }
-
-/** Thin floor index pinned at the left edge while the floors scroll. */
-function FloorRail({ active }: { active: number }) {
-  return (
-    <div className="pointer-events-none sticky top-0 z-over -mb-[100svh] flex h-[100svh] items-center">
-      <ol className="container-x flex flex-col gap-2" aria-hidden>
-        {site.floors.map((f, i) => (
-          <li
-            key={f.level}
-            className={`-ml-4 flex items-center gap-1 text-xs font-semibold tabular-nums transition-colors duration-base xl:-ml-5 ${
-              active === i ? "text-accent-text" : "text-ink-muted"
-            }`}
-          >
-            <span className={`h-px transition-all duration-base ${active === i ? "w-3 bg-accent-text" : "w-1 bg-ink-muted"}`} />
-            {String(f.level).padStart(2, "0")}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
