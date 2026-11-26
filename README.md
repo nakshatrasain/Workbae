@@ -95,6 +95,18 @@ Set `NEXT_PUBLIC_META_PIXEL_ID` and/or `NEXT_PUBLIC_GA4_ID`. Each loads only whe
    - `NEXT_PUBLIC_SITE_URL`: your final domain (used for the share image and the search listing).
 3. Deploy. Then paste your URL into WhatsApp to check the link preview.
 
+## GitHub Pages preview
+
+A static design preview lives at **https://nakshatrasain.github.io/Workbae/** and is served from the `gh-pages` branch. GitHub Pages has no server, so the enquiry form there says it's a preview and points people to WhatsApp. Use the Vercel deploy for real leads.
+
+To update the preview, build it:
+
+```bash
+./scripts/build-pages.sh
+```
+
+Then publish the contents of `out/` to the `gh-pages` branch.
+
 ## The 3D building and its posters
 
 The building is built in code (`components/three/`), with no model file. It's a white maquette with instanced furniture, warm interior lights and glass. It loads **after** the page has painted, on top of a static poster image, and fades in. On reduced-motion, data-saver, very low-end devices or no WebGL, only the posters are shown and nothing breaks. On phones the DPR is capped at 1.5, the floors use fewer instances, and rendering pauses when the canvas is off-screen.
